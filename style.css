@@ -1,0 +1,628 @@
+/* ========== RESET & GLOBAL ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #fff5f7 0%, #ffe4ed 100%);
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ========== PRELOADER STYLE ========== */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #fff0f3 0%, #ffe0e8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.preloader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader-content {
+  text-align: center;
+  animation: preloaderPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes preloaderPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.preloader-heart {
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  animation: heartbeat 1.2s ease infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.15); }
+  60% { transform: scale(1.08); }
+}
+
+.preloader-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #b86b55;
+  margin: 1rem 0;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.preloader-loading {
+  font-size: 1.5rem;
+  animation: bounce 0.8s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.preloader-name {
+  font-weight: 500;
+  background: linear-gradient(120deg, #c47a64, #e8a082);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.preloader-dots {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #e8a082;
+  border-radius: 50%;
+  animation: dotPulse 1.4s infinite ease-in-out;
+}
+
+.dot:nth-child(1) { animation-delay: 0s; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotPulse {
+  0%, 60%, 100% { transform: scale(1); opacity: 0.4; }
+  30% { transform: scale(1.3); opacity: 1; }
+}
+
+.preloader-signature {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #c2836b;
+  font-family: 'Poppins', sans-serif;
+}
+
+.rawr {
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+  color: #d69378;
+  animation: rawrShake 2s infinite;
+  display: inline-block;
+}
+
+@keyframes rawrShake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  75% { transform: rotate(-2deg); }
+}
+
+/* container utama */
+.container {
+  max-width: 1200px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(2px);
+  border-radius: 64px 48px 64px 48px;
+  padding: 2rem 2rem 3rem;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(255, 215, 200, 0.4);
+  text-align: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== animasi background balon & glitter ========== */
+.floating-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.balloon, .glitter {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.5;
+  animation: floatUp linear infinite;
+}
+
+.balloon {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 220, 210, 0.5), rgba(245, 190, 170, 0.2));
+  border-radius: 50% 50% 50% 50%;
+  width: 50px;
+  height: 65px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border: 1px solid rgba(255, 210, 180, 0.4);
+}
+
+.balloon::after {
+  content: "✧";
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: rgba(220, 150, 120, 0.5);
+}
+
+.glitter {
+  background: radial-gradient(circle, #ffdab9, #ffbfa5);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 0.7;
+  box-shadow: 0 0 3px #ffb48a;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-20vh) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+/* ========== TIPOGRAFI ELEGAN ========== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap');
+
+h1, .big-17, .greeting-name, .letter-title, .signature-name {
+  font-family: 'Playfair Display', serif;
+}
+
+.big-17 {
+  font-size: 9rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #e6b0aa, #c78c7a, #b57262);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 12px rgba(199, 120, 95, 0.5), 0 8px 20px rgba(0,0,0,0.1);
+  letter-spacing: 6px;
+  margin-bottom: 0.5rem;
+  animation: softGlow 2s infinite alternate;
+}
+
+@keyframes softGlow {
+  0% { text-shadow: 0 0 5px #f6cfc2, 0 0 10px #e8b2a2; }
+  100% { text-shadow: 0 0 18px #f7bc9e, 0 0 25px #dd9b82; }
+}
+
+.greeting {
+  font-size: 2rem;
+  font-weight: 500;
+  color: #a95c48;
+  margin-top: 0.2rem;
+  letter-spacing: -0.3px;
+}
+
+.greeting-name {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(120deg, #c47a64, #b25b48);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin: 0.6rem 0 0.8rem 0;
+  display: inline-block;
+  border-bottom: 2px dashed #f0bcab;
+  padding-bottom: 5px;
+}
+
+.wish-text {
+  font-size: 1.25rem;
+  max-width: 650px;
+  margin: 1rem auto 0;
+  color: #785a4e;
+  background: rgba(255, 248, 245, 0.7);
+  padding: 1rem 1.8rem;
+  border-radius: 60px;
+  font-weight: 400;
+  line-height: 1.5;
+  backdrop-filter: blur(4px);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ========== KOTAK KADO ========== */
+.gift-section {
+  margin: 3rem 0 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.gift-box {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  animation: floatingGift 2.5s infinite ease-in-out;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,0.15));
+  position: relative;
+}
+
+@keyframes floatingGift {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+.gift-box:hover {
+  transform: scale(1.02);
+  filter: drop-shadow(0 20px 22px rgba(160, 90, 70, 0.3));
+}
+
+.gift-svg {
+  width: 180px;
+  height: auto;
+  transition: all 0.2s;
+}
+
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.polaroid {
+  background: white;
+  padding: 12px 12px 20px 12px;
+  box-shadow: 0 18px 28px -12px rgba(0, 0, 0, 0.2), 0 0 0 1px #f7e2db inset;
+  border-radius: 12px 12px 20px 20px;
+  width: 240px;
+  text-align: center;
+  transition: transform 0.3s ease;
+  backdrop-filter: blur(2px);
+}
+
+.polaroid:hover {
+  transform: scale(1.02) translateY(-6px);
+}
+
+.polaroid-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #faece8;
+  display: block;
+}
+
+.polaroid-caption {
+  margin-top: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  color: #b66f5a;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.hidden-photo {
+  display: none;
+}
+
+/* ========== SURAT SAHABAT STYLE (No Love Words) ========== */
+.letter-container {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: letterFloat 0.6s ease-out;
+}
+
+@keyframes letterFloat {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.hidden-letter {
+  display: none;
+}
+
+.letter-card {
+  background: linear-gradient(145deg, #fffaf7, #fff5f0);
+  border-radius: 32px;
+  padding: 2rem;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(230, 180, 160, 0.3);
+  border: 1px solid rgba(255, 210, 190, 0.6);
+  position: relative;
+  backdrop-filter: blur(2px);
+}
+
+.letter-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.letter-icon {
+  font-size: 2rem;
+  animation: bounceIcon 1s infinite;
+}
+
+@keyframes bounceIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.letter-title {
+  font-size: 1.5rem;
+  color: #b86b55;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.letter-body {
+  text-align: left;
+  font-family: 'Poppins', sans-serif;
+  color: #5a3e34;
+  line-height: 1.75;
+}
+
+.letter-greeting {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #c47a64;
+  margin-bottom: 1rem;
+}
+
+.letter-paragraph {
+  margin-bottom: 1.2rem;
+  font-size: 0.95rem;
+}
+
+.letter-paragraph strong {
+  color: #c47a64;
+  font-weight: 600;
+}
+
+.letter-poem {
+  background: rgba(245, 200, 180, 0.25);
+  padding: 1rem;
+  border-radius: 20px;
+  text-align: center;
+  margin: 1.2rem 0;
+  font-style: italic;
+  color: #b25b48;
+  font-size: 0.9rem;
+  border-left: 3px solid #e8a082;
+  border-right: 3px solid #e8a082;
+}
+
+.letter-closing {
+  margin-top: 1.5rem;
+  text-align: right;
+  font-size: 0.95rem;
+}
+
+.signature-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #c47a64;
+  display: inline-block;
+  margin-top: 0.3rem;
+}
+
+.signature-nick {
+  font-size: 0.8rem;
+  color: #d69378;
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.letter-footer {
+  margin-top: 1rem;
+  text-align: center;
+  border-top: 1px dashed #ecc8bb;
+  padding-top: 1rem;
+}
+
+.letter-date {
+  font-size: 0.8rem;
+  color: #b8866e;
+  font-style: italic;
+}
+
+.close-letter-btn {
+  margin-top: 1.2rem;
+  background: linear-gradient(135deg, #f5c6b5, #e8a88c);
+  border: none;
+  padding: 0.6rem 1.8rem;
+  border-radius: 40px;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.close-letter-btn:hover {
+  transform: scale(1.02);
+  background: linear-gradient(135deg, #e8a88c, #dc8e6e);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.btn-reset {
+  margin-top: 2rem;
+  background: none;
+  border: 1px solid #e7b9aa;
+  padding: 0.5rem 1.8rem;
+  border-radius: 40px;
+  color: #b35e48;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+  background: rgba(255, 245, 240, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+.btn-reset:hover {
+  background: #ffded2;
+  border-color: #cb8d78;
+  color: #8b4d3a;
+}
+
+.gift-box.open-animation {
+  animation: popOpen 0.4s forwards !important;
+  pointer-events: none;
+}
+
+@keyframes popOpen {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1.2) rotate(3deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(0) rotate(12deg);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.photo-grid:not(.hidden-photo) .polaroid {
+  animation: fadeSlideUp 0.5s ease backwards;
+}
+
+.photo-grid .polaroid:first-child {
+  animation-delay: 0.1s;
+}
+
+.photo-grid .polaroid:last-child {
+  animation-delay: 0.2s;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding: 1.5rem;
+  }
+  .big-17 {
+    font-size: 5rem;
+  }
+  .greeting {
+    font-size: 1.5rem;
+  }
+  .greeting-name {
+    font-size: 2rem;
+  }
+  .wish-text {
+    font-size: 1rem;
+    padding: 0.8rem 1rem;
+  }
+  .polaroid {
+    width: 180px;
+  }
+  .gift-svg {
+    width: 140px;
+  }
+  .letter-title {
+    font-size: 1.2rem;
+  }
+  .letter-card {
+    padding: 1.2rem;
+  }
+  .letter-paragraph {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .photo-grid {
+    gap: 1rem;
+  }
+  .polaroid {
+    width: 150px;
+    padding: 8px 8px 16px;
+  }
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>HAPPY BRITHDAY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== PRELOADER ========== -->
+<div id="preloader" class="preloader">
+  <div class="preloader-content">
+    <div class="preloader-heart">
+      <svg viewBox="0 0 100 100" width="60" height="60">
+        <path d="M50,30 C50,20 40,10 30,10 C15,10 10,25 10,35 C10,50 30,70 50,85 C70,70 90,50 90,35 C90,25 85,10 70,10 C60,10 50,20 50,30Z" fill="#f5a07e" stroke="#e8b2a2" stroke-width="2">
+          <animate attributeName="fill" values="#f5a07e;#ffc4ad;#f5a07e" dur="1.5s" repeatCount="indefinite"/>
+        </path>
+      </svg>
+    </div>
+    <div class="preloader-text">
+      <span class="preloader-loading">🎀</span>
+      <span class="preloader-name">for you, Annisa...</span>
+      <span class="preloader-loading">🎀</span>
+    </div>
+    <div class="preloader-dots">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+    <div class="preloader-signature">
+      🤝 from <strong>Ahmad Fathurrohman</strong> 🤝
+      <div class="rawr"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN CONTENT ========== -->
+<div class="floating-bg" id="floatingBg"></div>
+
+<div class="container" id="mainContent" style="display: none;">
+  <!-- Angka 17 bercahaya -->
+  <div class="big-17">17</div>
+  
+  <!-- Salam utama -->
+  <div class="greeting">Happy Sweet Seventeen,</div>
+  <div class="greeting-name">ANNISA SALSABILA</div>
+  
+  <!-- doa / harapan manis -->
+  <div class="wish-text">
+    🎉 Selamat ya, Nisa! 17 tahun! Dari awal kita kenal sampai sekarang, kita sudah melewati banyak banget cerita bareng-bareng. Semoga di usia yang baru ini, kamu makin happy, makin kuat, dan makin keren! 🚀
+  </div>
+
+  <!-- Section Kado + Foto -->
+  <div class="gift-section">
+    <!-- Kotak kado dengan animasi floating -->
+    <div id="giftWrapper" class="gift-box">
+      <svg class="gift-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="70" width="140" height="100" rx="12" fill="url(#giftGrad)" stroke="#CB8D78" stroke-width="2"/>
+        <path d="M30 70 L100 35 L170 70 L100 105 Z" fill="url(#lidGrad)" stroke="#CB8D78" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="92" y="70" width="16" height="100" fill="#F1C6B4" rx="4"/>
+        <rect x="30" y="108" width="140" height="16" fill="#F1C6B4" rx="4"/>
+        <circle cx="100" cy="116" r="16" fill="#E7A78D" stroke="#D67D60" stroke-width="1.5"/>
+        <circle cx="100" cy="116" r="7" fill="#FAD9CC"/>
+        <path d="M84 116 L66 96 L74 112 Z" fill="#F3C6B0" stroke="#D67D60"/>
+        <path d="M116 116 L134 96 L126 112 Z" fill="#F3C6B0" stroke="#D67D60"/>
+        <defs>
+          <linearGradient id="giftGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFE1D4"/>
+            <stop offset="100%" stop-color="#FAC2AE"/>
+          </linearGradient>
+          <linearGradient id="lidGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFCBB8"/>
+            <stop offset="100%" stop-color="#F5A98E"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Tempat foto setelah kado dibuka -->
+    <div id="photoContainer" class="photo-grid hidden-photo">
+      <!-- ========== GANTI LINK FOTO DISINI ========== -->
+      <!-- Ganti dengan foto kenangan kalian berdua! -->
+      <div class="polaroid">
+        <img class="polaroid-img" src="https://res.cloudinary.com/dzebttvyi/image/upload/q_auto/f_auto/v1776516843/2_bokfag.jpg" alt="Kenangan bersama Annisa" loading="lazy">
+        <div class="polaroid-caption">📸 You Picture</div>
+      </div>
+      <div class="polaroid">
+        <img class="polaroid-img" src="https://res.cloudinary.com/dzebttvyi/image/upload/q_auto/f_auto/v1776516829/1_kri8m4.jpg" alt="Sweet seventeen memory" loading="lazy">
+        <div class="polaroid-caption">💫 17, saatnya makin keren!</div>
+      </div>
+      <!-- ========== END GANTI FOTO ========== -->
+    </div>
+
+    <!-- SURAT DARI TEMEN DEKET (Ahmad Fathurrohman) - NO LOVE WORDS -->
+    <div id="letterContainer" class="letter-container hidden-letter">
+      <div class="letter-card">
+        <div class="letter-header">
+          <span class="letter-icon">📝</span>
+          <h3 class="letter-title">Pesan buat Sahabat</h3>
+          <span class="letter-icon">🤜🤛</span>
+        </div>
+        <div class="letter-body">
+<div class="letter-container">
+<p class="letter-paragraph">
+            Selamat ulang tahun yang ke-17! 🎂✨<br><br>
+            Wah, selamat ya udah <em>next level up</em>! Di hari yang spesial ini, aku cuma mau kamu tau betapa bersyukurnya aku karena kita bisa kenal ampe sekarang kita udah lewatin banyak banget cerita. Aku tahu kok kita sebentar tapi banyak cerita yang udah kita lewati bersama, dan aku berharap di tahun ini kamu bisa jadi versi terbaik dari diri kamu sendiri. aku percaya sama kamu, Nisa!
+          </p>
+          
+          <p class="letter-paragraph">
+            Maaf ya, Nisa, kalau aku belum bisa kasih kado yang wah. Cuma lewat tulisan ini aku bisa ungkapin semuanya. Maaf banget kalau selama ini aku sering repotin kamu dan jadi beban buat kamu. Tapi serius, aku sangat berterima kasih atas semua kebaikan kamu. Tetep jadi orang baik kayak sekarang, karena aku yakin Allah itu Maha Baik dan bakal balas semua ketulusan kamu. 🤝
+          </p>
+          
+          <p class="letter-paragraph">
+            Aku belum bisa balas semua kebaikan yang udah kamh kasih ke aku. Tapi janji, kita bakal saling bantu selagi kita bisa, oke? Tetep semangat jalanin rintangan apapun ke depannya. kamu kuat kok buat ngejar semua mimpi kamu. Ingat kata-kata motivasi yang pernah kamu kasih ke aku: <strong>"Believe in yourself and prove to others that you can do it!"</strong> Nah, itu juga berlaku buat kamu sendiri, ya!
+          </p>
+          
+          <p class="letter-paragraph">
+            Pokoknya di usia 17 ini, jangan berubah ya, Nisa. Kamu udah keren banget sebagai diri kamu sendiri. Dan aku bangga banget punya temen kayak kamu. Serius, aku bangga! 🫂✨
+          </p>
+          
+          <div class="letter-poem">
+            🌟 <em>"Jangan cuma jadi cahaya buat orang lain,<br>
+            tapi jadi alasan buat diri kamu sendiri buat terus bersinar."</em> 🌟
+          </div>
+</div>
+        </div>
+        <div class="letter-footer">
+          <span class="letter-date">✨ 17 April 2026 ✨</span>
+        </div>
+        <button id="closeLetterBtn" class="close-letter-btn">📖 Tutup Pesan 📖</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
